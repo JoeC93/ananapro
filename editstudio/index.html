@@ -195,6 +195,17 @@ article.rv{transition-property:opacity,transform,border-color,box-shadow}
 .tp h3{margin:20px 0 6px;font:900 22px Montserrat,sans-serif}
 .tp p{margin:0 auto;max-width:300px;font-size:15px;line-height:1.5;color:#8aa0c2}
 @media (max-width:900px){.tp-g{grid-template-columns:minmax(0,1fr);gap:48px}}
+/* sonido */
+.voir{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px;font:800 14px Inter,sans-serif;color:#8aa0c2}
+.voir .vbtn.on{background:#00C8FF;border-color:#00C8FF;color:#040810}
+.voir+.vctl{margin-top:14px}
+.sndb{position:absolute;right:12px;top:12px;z-index:6;width:40px;height:40px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(4,8,16,.72);color:#fff;font:400 17px/1 Inter,sans-serif;cursor:pointer;padding:0}
+.sndb.abajo{top:auto;bottom:14px}
+.sndb.on{background:#00C8FF;border-color:#00C8FF}
+.sndf{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:0;background:#00C8FF;color:#040810;font:800 14px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.sndf.on{background:rgba(11,19,36,.92);color:#E8F4FF;border:1.5px solid #2a3a60;padding:11px 14px}
+.sndf.on span{display:none}
+[data-sonido]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 <!-- Meta Pixel (dataset Ananá Edit Studio) -->
 <script>
@@ -236,7 +247,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 </div>
 <div style="position: relative; height: 600px; display: flex; justify-content: center; align-items: flex-start">
 <div class="bob" style="position: relative; width: 320px; height: 569px; border-radius: 44px; border: 12px solid #0b0f1a; overflow: hidden; box-shadow: 0 0 0 2px #2a3550, 0 50px 110px rgba(0,0,0,0.7), 0 0 120px -20px rgba(0,200,255,0.35)">
-<video class="av" src="assets/hero_loop.mp4" poster="assets/hero_loop.jpg" muted loop playsinline autoplay preload="auto" aria-label="De la carpeta «Para editar algún día» al video editado por Claude: antes y después" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<video class="av" id="heroVid" src="assets/hero_anana.mp4" poster="assets/hero_anana.jpg" muted loop playsinline autoplay preload="auto" aria-label="Presentación de Ananá Edit Studio: tú grabas, Claude edita" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
 </div>
 </div>
 </div>
@@ -248,7 +259,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <div style="max-width: 720px">
 <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">EL MISMO VIDEO, TRES VECES</p>
 <h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08">Mira la diferencia entre Básico y Pro</h2>
-<p style="margin: 18px 0 0; color: #b9cbe4; font-size: 19px">A la izquierda, mi reel en bruto. A la derecha, el mismo momento editado en Básico y en Pro, corriendo al mismo tiempo.</p>
+<p style="margin: 18px 0 0; color: #b9cbe4; font-size: 19px">A la izquierda, mi reel en bruto. A la derecha, el mismo momento editado en Básico y en Pro, corriendo al mismo tiempo. Elige cuál quieres oír y nota la diferencia.</p>
 </div>
 <div class="g3" id="trio" style="margin-top: 44px">
 <figure style="margin: 0">
@@ -262,6 +273,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <figcaption style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px"><span><b style="font-family: Montserrat, sans-serif; font-size: 20px">Básico</b><br><span style="color: #8aa0c2">El mismo Estudio: cortes, subtítulos, título, placa con tu nombre, transición, rótulo con contador y look de cine.</span></span><span><b style="font-family: Montserrat, sans-serif; font-size: 20px; color: #F2C230">Pro</b><br><span style="color: #8aa0c2">Todo lo del Básico + animaciones que se arman solas, biblioteca de +9.000 recursos, música y efectos.</span></span></figcaption>
 </figure>
 </div>
+<div class="voir" role="group" aria-label="Elegir el sonido de la comparación"><span>Oír:</span><button class="vbtn" type="button" data-oir="bruto" aria-pressed="false">En bruto</button><button class="vbtn" type="button" data-oir="basico" aria-pressed="false">Básico</button><button class="vbtn on" type="button" data-oir="pro" aria-pressed="true">Pro</button></div>
 <div class="vctl"><button class="vbtn" id="trioBtn" type="button">❚❚ Pausar</button><button class="vbtn" id="trioRe" type="button">↺ Ver de nuevo</button></div>
 </div>
 </section>
@@ -284,7 +296,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 </ul>
 </div>
 <div>
-<div class="phone"><video id="pzVid" class="av" src="assets/pizarra_reel.mp4" poster="assets/pizarra_reel.jpg" muted loop playsinline preload="metadata" aria-label="Anuncio en estilo pizarra hecho con Ananá Edit Studio Pro"></video><button class="snd" id="pzSnd" type="button">🔊 Escuchar con voz</button></div>
+<div class="phone"><video id="pzVid" class="av" src="assets/pizarra_joelapiz.mp4" poster="assets/pizarra_joelapiz.jpg" muted loop playsinline preload="metadata" aria-label="Anuncio en estilo pizarra hecho con Ananá Edit Studio Pro"></video></div>
 <p style="margin: 16px 0 0; text-align: center; font-size: 14px; color: #6B7280">Anuncio real: grabé la voz con el celular y Claude hizo el resto.</p>
 </div>
 </div>
@@ -296,9 +308,9 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #F2C230">NUEVO EN EL PRO</p>
 <h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08; max-width: 760px">Tres plantillas animadas para tus anuncios</h2>
 <div class="tp-g">
-<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_toctoc.mp4" poster="assets/tpl_toctoc.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Toc Toc"></video></div><figcaption><h3>Toc Toc</h3><p>Un personaje animado toca la pantalla y presenta tu oferta. Usa el muñeco incluido o tu propio dibujo.</p></figcaption></figure>
-<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_neonlab.mp4" poster="assets/tpl_neonlab.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Neón Lab"></video></div><figcaption><h3>Neón Lab</h3><p>Teléfonos 3D, vidrio y neón para explicar un proceso o lanzar un producto.</p></figcaption></figure>
-<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_guiacampo.mp4" poster="assets/tpl_guiacampo.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Guía de Campo"></video></div><figcaption><h3>Guía de Campo</h3><p>Documental de naturaleza ilustrado, para anuncios sobre edición y creación de contenido.</p></figcaption></figure>
+<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_toctoc_audio.mp4" poster="assets/tpl_toctoc.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Toc Toc"></video></div><figcaption><h3>Toc Toc</h3><p>Un personaje animado toca la pantalla y presenta tu oferta. Usa el muñeco incluido o tu propio dibujo.</p></figcaption></figure>
+<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_neonlab_audio.mp4" poster="assets/tpl_neonlab.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Neón Lab"></video></div><figcaption><h3>Neón Lab</h3><p>Teléfonos 3D, vidrio y neón para explicar un proceso o lanzar un producto.</p></figcaption></figure>
+<figure class="tp"><div class="phone"><video class="av" src="assets/tpl_guiacampo_audio.mp4" poster="assets/tpl_guiacampo.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Guía de Campo"></video></div><figcaption><h3>Guía de Campo</h3><p>Documental de naturaleza ilustrado, para anuncios sobre edición y creación de contenido.</p></figcaption></figure>
 </div>
 <p style="margin: 36px auto 0; max-width: 640px; text-align: center; font-size: 15px; color: #E8F4FF">Los textos son de ejemplo. Estas plantillas no incluyen la imagen ni la voz de ninguna persona real: <b>tu marca y tu voz las pones tú.</b></p>
 </div>
@@ -451,7 +463,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 </div>
 <div style="display: grid; justify-items: center">
 <div style="width: min(300px, 80vw); aspect-ratio: 9/16; border-radius: 34px; overflow: hidden; border: 6px solid #1d2a44; box-shadow: 0 40px 90px rgba(0,0,0,0.6); background: #070d1a">
-<video src="assets/estudio_demo.mp4" poster="assets/estudio_demo.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<video class="av" id="estVid" src="assets/estudio_demo_audio.mp4" poster="assets/estudio_demo.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
 </div>
 <p style="margin: 14px 0 0; color: #6f84a6; font-size: 13px; text-align: center">Demo del Estudio Pro, hecho solo con escenas generadas, sin grabar. Las escenas generadas son solo del Pro.</p>
 </div>
@@ -663,7 +675,12 @@ document.addEventListener('click', function (e) {
     var pz=[].slice.call(trio.querySelectorAll('.pz')), DUR=58.3, paused=false, done=false;
     function sync(){ vs.forEach(function(v){ v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}) }) }
     function tick(){ var v=vs[0]; if(v && v.duration){ var p=v.currentTime/v.duration;
-        bars.forEach(function(b){b.style.width=(p*100)+'%'}); 
+        bars.forEach(function(b){b.style.width=(p*100)+'%'});
+        var S=window.anaSonido, a=S&&S.audioTrio();
+        if(a && !a.paused){
+          if(S.oir()==='bruto') p=Math.min(1,(a.currentTime+5)/DUR);
+          else if(a.readyState>1 && !v.paused && Math.abs(a.currentTime-v.currentTime)>.25 && v.currentTime<a.duration-.2) a.currentTime=v.currentTime;
+        }
         ph.style.left=(10+p*(ph.parentNode.clientWidth-20))+'px';
         var s=Math.floor(p*DUR); rt.textContent='00:'+(s<10?'0':'')+s;
         var hit=false; pz.forEach(function(r){ var on=p>=+r.dataset.a&&p<=+r.dataset.b; r.classList.toggle('hit',on); if(on)hit=true }); pop.classList.toggle('on',hit);
@@ -674,14 +691,129 @@ document.addEventListener('click', function (e) {
       requestAnimationFrame(tick);
     } else { vs.forEach(function(v){v.controls=true}) }
     var bt=document.getElementById('trioBtn'), re=document.getElementById('trioRe');
-    bt.onclick=function(){ paused=!paused; vs.forEach(function(v){ paused?v.pause():v.play().catch(function(){}) }); bt.textContent=paused?'▶ Reproducir':'❚❚ Pausar' };
-    re.onclick=function(){ paused=false; bt.textContent='❚❚ Pausar'; sync() };
+    bt.onclick=function(){ paused=!paused; vs.forEach(function(v){ paused?v.pause():v.play().catch(function(){}) }); bt.textContent=paused?'▶ Reproducir':'❚❚ Pausar'; if(window.anaSonido) anaSonido.pausaTrio(paused) };
+    re.onclick=function(){ paused=false; bt.textContent='❚❚ Pausar'; sync(); if(window.anaSonido) anaSonido.reiniciaTrio() };
   }
-  // pizarra: sonido
-  var pv=document.getElementById('pzVid'), sb=document.getElementById('pzSnd');
-  if(pv&&sb) sb.onclick=function(){ pv.muted=!pv.muted; if(!pv.muted){pv.currentTime=0; pv.play().catch(function(){})} sb.textContent=pv.muted?'🔊 Escuchar con voz':'🔇 Silenciar' };
   // interfaz: sello
   var kb=document.querySelector('.kbw'); if(kb) seen(kb,function(on){ kb.classList.toggle('on',on) },.4);
+})();
+</script>
+<script>
+/* v3 · todos los videos con sonido: suena uno a la vez, el que estás mirando.
+   El navegador no deja sonar sin un primer toque; con ese toque queda activado. */
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var demo = document.querySelector('#demo video');
+  // «Ver la demo» / «Demo»: baja y la reproduce con sonido
+  [].forEach.call(document.querySelectorAll('a[href="#demo"]'), function(a){ a.addEventListener('click', function(){
+    if(!demo) return; demo.dataset.visto=''; demo.muted=false; try{demo.currentTime=0}catch(e){} var p=demo.play(); if(p&&p.catch)p.catch(function(){}) }) });
+  var oirBtns=[].slice.call(document.querySelectorAll('[data-oir]'));
+  if(reduce){ var g=document.querySelector('.voir'); if(g) g.style.display='none'; return }
+
+  var activo=false, apagadoPorMi=false, actual=null, elegido=null, oir='pro', trioPausado=false, fuentes=[];
+  function nueva(n){ var a=new Audio(); a.preload='none'; a.loop=true; a.src='assets/cmp_audio_'+n+'.m4a'; return a }
+  var audios={bruto:nueva('bruto'), basico:nueva('basico'), pro:nueva('pro')};
+  var tv=document.querySelector('#trio video.tv');
+
+  function fuente(video, zona, caja, abajo){
+    if(!video||!caja) return null;
+    var f={video:video, zona:zona||caja, trio:video===tv};
+    f.media=function(){ return f.trio?audios[oir]:video };
+    var b=document.createElement('button'); b.type='button'; b.className='sndb'+(abajo?' abajo':''); b.setAttribute('aria-label','Sonido de este video'); b.textContent='🔇';
+    caja.appendChild(b); f.badge=b; caja.setAttribute('data-sonido','');
+    caja.addEventListener('click', function(e){ e.stopPropagation(); if(actual===f && activo) apagar(); else encender(f) });
+    fuentes.push(f); return f }
+
+  var hero=document.getElementById('heroVid'); if(hero) fuente(hero, null, hero.parentNode);
+  var fTrio = tv ? fuente(tv, document.getElementById('trio'), tv.parentNode, true) : null;
+  ['pzVid'].forEach(function(id){ var v=document.getElementById(id); if(v) fuente(v,null,v.parentNode) });
+  [].forEach.call(document.querySelectorAll('#plantillas video'), function(v){ fuente(v,null,v.parentNode) });
+  var est=document.getElementById('estVid'); if(est){ if(getComputedStyle(est.parentNode).position==='static') est.parentNode.style.position='relative'; fuente(est,null,est.parentNode,true) }
+  var nativos=[].slice.call(document.querySelectorAll('video[controls]'));
+
+  var flot=document.createElement('button'); flot.type='button'; flot.className='sndf'; document.body.appendChild(flot);
+
+  function alto(){ return window.innerHeight||document.documentElement.clientHeight }
+  function parte(el){ var r=el.getBoundingClientRect(), H=alto(); if(!r.height) return 0;
+    return Math.max(0, Math.min(r.bottom,H)-Math.max(r.top,0)) / Math.min(r.height,H) }
+  function puntos(f){ var p=parte(f.zona); if(p<(f===elegido?.25:.5)) return 0; var r=f.zona.getBoundingClientRect(), H=alto();
+    var lejos=Math.abs(r.top+r.height/2-H/2)/H;
+    return 2+p-lejos*.5+(f===elegido?1:0)+(f===actual?.15:0) }
+  function suenaNativo(){ return nativos.some(function(v){ return !v.paused && !v.muted && !v.ended }) }
+  function mejor(){ if(!activo||document.hidden||suenaNativo()) return null; var m=null, n=0;
+    fuentes.forEach(function(f){ var p=puntos(f); if(p>n){n=p;m=f} }); return m }
+
+  function callar(f){ if(!f) return; if(f.trio){ for(var k in audios) audios[k].pause() } else f.video.muted=true }
+  function fallo(f){ // el navegador no dejó: seguimos en silencio y se activa con el siguiente toque
+    activo=false; actual=null; callar(f); if(!f.trio||!trioPausado){ var q=f.video.play(); if(q&&q.catch)q.catch(function(){}) } pintar() }
+  function sonar(f){
+    var m=f.media();
+    try{ m.currentTime=0 }catch(e){}
+    if(f.trio){ try{ tv.currentTime=0 }catch(e){} if(trioPausado) return; var q=tv.play(); if(q&&q.catch)q.catch(function(){}) }
+    m.muted=false; var p=m.play();
+    if(p&&p.catch) p.catch(function(e){ if(actual===f && e && e.name==='NotAllowedError') fallo(f) }) }
+
+  function pintar(){
+    fuentes.forEach(function(f){ var on=activo&&actual===f; f.badge.textContent=on?'🔊':'🔇'; f.badge.classList.toggle('on',on) });
+    flot.classList.toggle('on',activo); flot.innerHTML=activo?'🔊<span></span>':'🔇<span>Activar sonido</span>';
+    flot.setAttribute('aria-label', activo?'Silenciar':'Activar sonido') }
+  function revisar(){
+    var m=mejor();
+    if(m!==actual){ callar(actual); actual=m; if(m) sonar(m) }
+    nativos.forEach(function(v){ if(v.paused) return; var p=parte(v); if(p>.3) v.dataset.visto='1'; else if(p===0 && v.dataset.visto==='1') v.pause() });
+    pintar() }
+
+  // permiso del navegador: dentro del toque «despertamos» todos los reproductores
+  function despertar(){
+    var lista=fuentes.filter(function(f){return !f.trio}).map(function(f){return f.video}).concat([audios.bruto,audios.basico,audios.pro]);
+    lista.forEach(function(m){ if(!m.paused || m.dataset.listo) return; m.dataset.listo='1'; m.muted=true; var p=m.play();
+      if(p&&p.then) p.then(function(){ if(actual && actual.media()===m){ m.muted=false; return }
+        if(m.tagName==='AUDIO'){ m.pause(); m.muted=false } else if(parte(m)<.35) m.pause() }).catch(function(){ delete m.dataset.listo }) }) }
+
+  function encender(f){ apagadoPorMi=false; activo=true; nativos.forEach(function(v){v.pause()});
+    if(f){ elegido=f; if(actual===f){ sonar(f) } }
+    revisar(); despertar() }
+  function apagar(){ apagadoPorMi=true; activo=false; elegido=null; callar(actual); actual=null; pintar() }
+
+  flot.addEventListener('click', function(e){ e.stopPropagation(); if(activo) apagar(); else encender(null) });
+  function primerToque(e){
+    if(activo||apagadoPorMi) return;
+    var t=e.target; if(t&&t.closest&&t.closest('.sndf,[data-sonido],[data-oir],a[href],video[controls]')) return;
+    activo=true; revisar(); despertar() }
+  var tx=0, ty=0;
+  document.addEventListener('touchstart', function(e){ var t=e.touches[0]; tx=t.clientX; ty=t.clientY }, {passive:true});
+  document.addEventListener('touchend', function(e){ var t=e.changedTouches[0]; if(Math.abs(t.clientX-tx)<10 && Math.abs(t.clientY-ty)<10) primerToque(e) }, {passive:true});
+  document.addEventListener('click', primerToque);
+  document.addEventListener('keydown', function(e){ if(e.key!=='Tab' && e.key!=='Escape') primerToque(e) });
+
+  oirBtns.forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation();
+    callar(actual); callar(fTrio); oir=b.dataset.oir;
+    oirBtns.forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on) });
+    var t=document.getElementById('trioBtn'); if(trioPausado && t) t.click();
+    actual=null; encender(fTrio);
+    if(actual!==fTrio){ callar(actual); actual=fTrio; sonar(fTrio); pintar() } }) });
+
+  // tocar la tarjeta «En bruto» también la deja oír
+  var crudo=document.querySelector('#trio figure .lv'), bBruto=document.querySelector('[data-oir="bruto"]');
+  if(crudo&&bBruto){ crudo.setAttribute('data-sonido',''); crudo.addEventListener('click', function(e){ e.stopPropagation(); bBruto.click() }) }
+
+  var espera=false;
+  function pronto(){ if(espera) return; espera=true; setTimeout(function(){ espera=false; revisar() },150) }
+  addEventListener('scroll', pronto, {passive:true}); addEventListener('resize', pronto);
+  document.addEventListener('visibilitychange', revisar);
+  nativos.forEach(function(v){ ['play','pause','ended','volumechange'].forEach(function(ev){ v.addEventListener(ev, function(){ if(ev==='play') v.dataset.visto=''; pronto() }) }) });
+
+  window.anaSonido={
+    audioTrio:function(){ return actual&&actual.trio ? audios[oir] : null },
+    oir:function(){ return oir },
+    pausaTrio:function(p){ trioPausado=p; if(actual&&actual.trio){ if(p) audios[oir].pause(); else { var q=audios[oir].play(); if(q&&q.catch)q.catch(function(){}) } } },
+    reiniciaTrio:function(){ trioPausado=false; if(actual&&actual.trio) sonar(actual) },
+    estado:function(){ return {activo:activo, actual:actual?(actual.trio?'trio:'+oir:actual.video.id||actual.video.getAttribute('src')):null} }
+  };
+
+  pintar();
+  // si el navegador ya permite sonido (pasa en algunas computadoras), arranca sonando
+  if(hero && navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('mediaelement')==='allowed'){ activo=true; revisar() }
 })();
 </script>
 </body>
