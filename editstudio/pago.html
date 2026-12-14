@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('plan')==='basico')location.replace('./#precios')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="origin-when-cross-origin">
 <title>Pagar · Ananá Edit Studio</title>
@@ -59,8 +60,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <p class="mut" style="margin:0">Pagas con PayPal o Payphone y recibes el kit al instante: enlace de descarga en pantalla y acceso en tu correo.</p>
 
 <form id="f" class="card" novalidate>
-  <b>1 · Elige tu versión</b>
-  <label class="plan"><input type="radio" name="plan" value="basico"><span class="t"><b>Básico</b></span><span class="p">$24,99</span></label>
+  <b>1 · Tu versión</b>
   <label class="plan"><input type="radio" name="plan" value="pro" checked><span class="t"><b>Pro</b></span><span class="p">$49,99</span></label>
   <div style="margin-top:22px"><b>2 · Tus datos</b></div>
   <label class="f" for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name">
@@ -89,7 +89,7 @@ let pedido = null;
 const $ = s => document.querySelector(s);
 const err = (id, m) => { $(id).textContent = m || ''; $(id).hidden = !m; };
 const q = new URLSearchParams(location.search).get('plan');
-if (['basico', 'pro'].includes(q)) document.querySelector(`[name=plan][value=${q}]`).checked = true;
+if (q === 'pro') document.querySelector(`[name=plan][value=${q}]`).checked = true;
 
 $('#f').addEventListener('submit', async e => {
   e.preventDefault(); err('#e1');
