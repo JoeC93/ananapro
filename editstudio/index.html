@@ -39,6 +39,7 @@ html{scroll-behavior:smooth}
 .fq summary::-webkit-details-marker{display:none}.fq summary span{color:#00C8FF}.fq[open] summary span{transform:rotate(45deg)}
 .fq p{margin:0;padding:0 24px 22px;color:#9fb6d6}
 @media (max-width:1000px){.slinks{display:none}.snav{justify-content:space-between}}
+@media (max-width:520px){.snav{gap:10px}.slogo{font-size:17px;letter-spacing:.06em}.scta{white-space:nowrap;padding:9px 12px;letter-spacing:.1em}}
 @media (max-width:600px){.hero > div[style*="height: 600px"]{height:520px !important;transform:scale(.86);transform-origin:top center}}
 /* ===== Funciones animadas (sin fotos) ===== */
 .fx{position:relative;aspect-ratio:4/5;overflow:hidden;background:#081022;isolation:isolate}
@@ -206,6 +207,9 @@ article.rv{transition-property:opacity,transform,border-color,box-shadow}
 .sndf.on{background:rgba(11,19,36,.92);color:#E8F4FF;border:1.5px solid #2a3a60;padding:11px 14px}
 .sndf.on span{display:none}
 [data-sonido]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgrid>div:last-child{order:-1}
+@media (min-width:901px){.heroS{padding-top:52px!important}}
+@media (max-width:900px){.pgrid>div:last-child{margin-bottom:6px}#deregalo{padding:10px 16px!important}.heroS{padding-top:16px!important}.heroS .wrap>div>p:nth-of-type(2){font-size:17px!important;line-height:1.5!important;margin-top:10px!important}.heroS .wrap>div>div{margin-top:14px!important}.heroS .h1{margin-top:12px!important}}
 </style>
 <!-- Meta Pixel (dataset Ananá Edit Studio) -->
 <script>
@@ -230,19 +234,22 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <nav class="slinks"><a href="/">Inicio</a><a href="/#portfolio">Portafolio</a><a href="/editstudio/" class="on">Edit Studio</a><a href="#demo">Demo</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a><a href="/#contact">Contacto</a></nav>
 <a href="#precios" class="scta">Ver planes</a>
 </header>
+<div id="deregalo" hidden style="padding:14px 20px;text-align:center;background:#F2C230;color:#1a1200;font-weight:700;font-size:15px;line-height:1.45">¿Ya tienes tus códigos? Con ellos planeas tu video. <b>Con el Studio, Claude lo edita.</b></div>
+<script>if(/[?&]desde=regalo/.test(location.search))document.getElementById("deregalo").hidden=false</script>
 <!-- HERO -->
-<section style="position: relative; padding: 88px 0 72px; background: radial-gradient(900px 600px at 80% 10%, rgba(0,91,217,0.35), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(29,36,124,0.5), transparent 60%)">
+<section class="heroS" style="position: relative; padding: 88px 0 72px; background: radial-gradient(900px 600px at 80% 10%, rgba(0,91,217,0.35), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(29,36,124,0.5), transparent 60%)">
 <div class="wrap hero">
 <div>
 <p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">EDITOR DE VIDEO CON CLAUDE</p>
 <h1 class="h1" style="margin: 18px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 72px; line-height: 1.02">Tú grabas.<br><span style="color: #00C8FF">Claude edita.</span></h1>
-<p style="margin: 24px 0 0; font-size: 21px; color: #b9cbe4; max-width: 540px">Deja tu video en una carpeta. Claude corta las pausas y las tomas repetidas, pone subtítulos que se mueven, animaciones y música, y te entrega el MP4 listo para redes. Tú solo apruebas el plan.</p>
+<p style="margin: 24px 0 0; font-size: 21px; color: #b9cbe4; max-width: 540px">Deja tu video en una carpeta. Claude corta las pausas y las tomas repetidas, pone subtítulos que se mueven, animaciones y música, y te entrega el video listo para redes. Tú solo apruebas el plan.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px">
-<a href="#precios" style="padding: 17px 30px; border-radius: 999px; background: #00C8FF; color: #040810; font-weight: 800; text-decoration: none; font-size: 17px">Quiero mi editor · empieza gratis</a>
+<a href="#precios" style="padding: 17px 30px; border-radius: 999px; background: #00C8FF; color: #040810; font-weight: 800; text-decoration: none; font-size: 17px">Ver Básico y Pro</a>
 <a href="#demo" style="padding: 17px 30px; border-radius: 999px; border: 1.5px solid #2a3a60; color: #E8F4FF; font-weight: 700; text-decoration: none; font-size: 17px">Ver la demo</a>
 </div>
+<p style="margin: 20px 0 0; font-size: 15px; color: #b9cbe4">Necesitas computadora <b>Mac o Windows</b> y un <b>plan de pago de Claude</b>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; font-size: 14px; color: #8aa0c2; font-weight: 600">
-<span>✓ Básico gratis</span><span>✓ Mac y Windows</span><span>✓ Sin Terminal, sin saber editar</span>
+<span>✓ Kit Básico gratis</span><span>✓ Sin Terminal, sin saber editar</span>
 </div>
 </div>
 <div style="position: relative; height: 600px; display: flex; justify-content: center; align-items: flex-start">
@@ -275,6 +282,120 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 </div>
 <div class="voir" role="group" aria-label="Elegir el sonido de la comparación"><span>Oír:</span><button class="vbtn" type="button" data-oir="bruto" aria-pressed="false">En bruto</button><button class="vbtn" type="button" data-oir="basico" aria-pressed="false">Básico</button><button class="vbtn on" type="button" data-oir="pro" aria-pressed="true">Pro</button></div>
 <div class="vctl"><button class="vbtn" id="trioBtn" type="button">❚❚ Pausar</button><button class="vbtn" id="trioRe" type="button">↺ Ver de nuevo</button></div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="demo" style="padding: 90px 0; background: #070d1a">
+<div class="wrap">
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">CÓMO FUNCIONA</p>
+<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08; max-width: 760px">Tres pasos. Nada se renderiza sin tu «sí».</h2>
+<div style="margin: 36px 0 0; border-radius: 22px; overflow: hidden; border: 1px solid #1d2a44; box-shadow: 0 40px 90px rgba(0,0,0,0.5); background: #040810">
+<video src="assets/bienvenida.mp4" poster="assets/bienvenida.jpg" controls playsinline preload="metadata" aria-label="Video de un minuto: cómo se edita con Ananá Edit Studio" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #040810"></video>
+</div>
+<p style="margin: 12px 0 0; color: #6f84a6; font-size: 14px; text-align: center">En un minuto: del video en bruto al video publicado. Con sonido.</p>
+<div class="g3" style="margin-top: 36px">
+<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">1</div>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Dejas tu video</h3>
+<p style="margin: 10px 0 0; color: #9fb6d6">Lo copias a la carpeta <b style="color: #E8F4FF">proyectos</b> y en tu interfaz eliges estilo, formato y las frases que no pueden faltar.</p>
+</div>
+<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">2</div>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Apruebas el plan</h3>
+<p style="margin: 10px 0 0; color: #9fb6d6">Claude te muestra qué corta y por qué, y qué pasa en cada segundo. Apruebas o pides cambios.</p>
+</div>
+<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
+<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">3</div>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Recibes tu MP4</h3>
+<p style="margin: 10px 0 0; color: #9fb6d6">En alta calidad y en versión liviana para redes, con su archivo de subtítulos. Listo para publicar.</p>
+</div>
+</div>
+<figure style="margin: 28px 0 0; padding: 22px; border-radius: 24px; background: #ffffff; border: 1px solid #1d2a44">
+<div class="scan"><img src="assets/corte.jpg" alt="Corte explicado: en rojo lo que Claude quita del video"><i class="scan-ph"></i></div>
+<figcaption style="margin-top: 12px; color: #3b4a63; font-size: 14px; font-weight: 600">El «corte explicado» real del demo: en rojo, las pausas y respiraciones que se van; en azul, lo que se queda. Lo ves antes de aprobar.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" style="padding: 90px 0; background: radial-gradient(800px 500px at 50% 0%, rgba(0,91,217,0.3), transparent 70%), #070d1a">
+<div class="wrap">
+<div style="text-align: center">
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">PRECIOS</p>
+<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08">No pagues por cada herramienta.<br><span style="color: #00C8FF">Llévate el paquete completo.</span></h2>
+<p style="margin: 14px auto 0; max-width: 720px; color: #b9cbe4">Editar, subtitular, poner música y animar suele costar una suscripción por cada cosa. Aquí empiezas gratis con el Básico y, si quieres el estudio completo, pagas el Pro una sola vez.</p>
+</div>
+<div class="g2 pgrid" style="margin: 44px auto 0; max-width: 1000px">
+<div style="position: relative; padding: 36px; border-radius: 28px; background: #0B1324; border: 1px solid #1d2a44; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #1a2540; color: #9fb6d6; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.12em">BÁSICO</span>
+<p style="margin: 0; color: #b9cbe4">Tu estudio de edición con Claude: limpio, con subtítulos y listo para redes.</p>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,90,90,0.06); border: 1px solid rgba(255,120,120,0.25)">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #ff9d9d">POR SEPARADO PAGARÍAS CADA MES</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Editor que corta pausas y tomas (tipo CapCut Pro)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$19,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Subtítulos animados automáticos (tipo Submagic)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$19/mes</span></div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: 800"><span>Total</span><span style="color: #ff8a8a">$38,99 al mes</span></div>
+<div style="font-size: 13px; color: #8aa0c2; text-align: right">≈ $468 al año · o $20–$100 por reel a un editor freelance</div>
+</div>
+<div style="text-align: center"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #14c38e">CON ANANÁ EDIT STUDIO</div><div style="font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 1.1">GRATIS</div><div style="display: inline-block; margin-top: 6px; padding: 6px 16px; border-radius: 999px; background: rgba(20,195,142,0.15); color: #6ff0c4; font-weight: 900; font-size: 14px; letter-spacing: 0.08em">SÍGUENOS Y COMENTA ANANÁ</div></div>
+<div style="display: grid; gap: 9px; font-size: 15px"><span>✓ Corta pausas y tomas repetidas</span><span>✓ Estudio en vivo con chat, panel en el celular y dos opciones de corte</span><span>✓ Subtítulos en 4 estilos, 3 títulos, placas y rótulos</span><span>✓ Transiciones, looks de color y 9 efectos de sonido</span><span>✓ Vertical, horizontal o cuadrado · Video en alta y para redes, con subtítulos aparte</span></div>
+<a href="https://www.instagram.com/anana_producciones.ec/" target="_blank" rel="noopener" data-gratis style="margin-top: auto; text-align: center; padding: 16px; border-radius: 999px; border: 1.5px solid #2a3a60; color: #E8F4FF; font-weight: 900; text-decoration: none">Consigue el Básico gratis</a>
+</div>
+<div style="position: relative; padding: 36px; border-radius: 28px; background: linear-gradient(165deg, #13244a, #0B1324 60%); border: 2px solid #F2C230; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 90px -40px rgba(242,194,48,0.5)">
+<span style="position: absolute; top: -14px; right: 28px; padding: 7px 14px; border-radius: 999px; background: #F2C230; color: #1a1200; font-weight: 900; font-size: 12px; letter-spacing: 0.08em">LA MEJOR OFERTA</span>
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #F2C230; color: #1a1200; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.12em">PRO</span>
+<p style="margin: 0; color: #b9cbe4">El estudio completo: videos que se ven producidos.</p>
+<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,90,90,0.06); border: 1px solid rgba(255,120,120,0.25)">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #ff9d9d">POR SEPARADO PAGARÍAS CADA MES</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Todo lo del Básico</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$38,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Música libre de derechos (tipo Epidemic Sound)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$9,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Efectos, transiciones y overlays (tipo Envato Elements)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$39/mes</span></div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: 800"><span>Total</span><span style="color: #ff8a8a">$87,98 al mes</span></div>
+<div style="font-size: 13px; color: #8aa0c2; text-align: right">≈ $1.056 al año</div>
+</div>
+<div style="text-align: center"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #14c38e">CON ANANÁ EDIT STUDIO</div><div style="font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 1.1">$49,99</div><div style="display: inline-block; margin-top: 6px; padding: 6px 16px; border-radius: 999px; background: rgba(20,195,142,0.15); color: #6ff0c4; font-weight: 900; font-size: 14px; letter-spacing: 0.08em">PAGO ÚNICO · ES TUYO PARA SIEMPRE</div></div>
+<div style="display: grid; gap: 9px; font-size: 15px"><span>✓ <b>Todo el Básico</b></span><span>★ Biblioteca de +9.000 recursos: música, efectos de sonido, transiciones</span><span>★ Galería Pro: 12 estilos de subtítulos, escenas generadas, 7 transiciones y 7 looks</span><span>★ Animaciones estilo papel: mapas, chats, contadores</span><span>★ Plantillas animadas: Toc Toc, Neón Lab y Guía de Campo</span><span>★ Zoom a tu cara, texto detrás de ti y cambio de fondo</span><span>★ Tomas de apoyo y opción de seguir en Premiere o DaVinci</span></div>
+<a href="pago.html?plan=pro" style="margin-top: auto; text-align: center; padding: 16px; border-radius: 999px; background: #F2C230; color: #1a1200; font-weight: 900; text-decoration: none">Quiero el Pro · $49,99</a>
+<p style="margin:0;text-align:center;font-size:13px;line-height:1.5;color:#b9cbe4"><b style="color:#fff">Garantía de 7 días:</b> si no logras instalarlo en una computadora compatible y no lo resolvemos, te devolvemos el pago.</p>
+</div>
+</div>
+<p style="margin: 22px auto 0; max-width: 1000px; text-align: center; color: #6f84a6; font-size: 13px">Precios de referencia de planes mensuales de esos servicios (noviembre de 2026); cada uno funciona distinto y Ananá Edit Studio no es un producto de esas marcas. El Básico es gratis y el Pro se paga una sola vez. Para usarlos necesitas tu propia cuenta de Claude de pago (Pro o superior), que se contrata aparte con Anthropic.</p>
+</div>
+</section>
+
+<!-- COMPARATIVA -->
+<section id="planes" style="padding: 90px 0">
+<div class="wrap">
+<div style="text-align: center">
+<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">BÁSICO VS PRO</p>
+<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08">Elige cuánto quieres que haga</h2>
+</div>
+<div style="margin: 44px auto 0; max-width: 940px; border-radius: 24px; border: 1px solid #1d2a44; overflow: hidden">
+<div class="cmp" style="background: #0e1830; font-family: Montserrat, sans-serif; font-weight: 800"><div style="padding: 18px 22px">Función</div><div style="padding: 18px 22px; text-align: center">Básico</div><div style="padding: 18px 22px; text-align: center; color: #F2C230">Pro</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Corta pausas y tomas repetidas</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Plan con corte explicado antes de renderizar</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Estudio en vivo: editas sobre el video y tocas un texto para cambiarlo</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Chat con Claude que edita por ti, dos opciones de corte, borrar y deshacer</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Panel en línea para pedir y aprobar desde el celular</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Borrador en video y revisión antes de exportar</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Subtítulos con el color de tu marca, título gancho y barra de progreso</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Vertical, horizontal y cuadrado</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Video en alta y para redes + archivo de subtítulos</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Interfaz de edición local</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Estilos de subtítulos animados</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">4</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">12</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Títulos, placas y rótulos</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">3 · 2 · 2</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">Catálogo completo</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Transiciones y looks de color</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">2 + 2</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">7 + 7</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Efectos de sonido</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">9</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">14</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Combinaciones tipográficas</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">3</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">11</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Paletas de color (o la tuya)</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">4 familias</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">12 familias · 48</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Biblioteca de +9.000 recursos</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Música que baja cuando hablas</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Frases gigantes y escenas generadas (sin grabar)</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Animaciones estilo papel: mapas, chats, contadores</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Zoom a tu cara, texto detrás, cambio de fondo</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Tomas de apoyo y estilo entrevista</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Efectos de cámara</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">Viñeta</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">5</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Plantillas animadas Toc Toc, Neón Lab y Guía de Campo</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Seguir editando en Premiere, DaVinci y Final Cut</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
+
+</div>
 </div>
 </section>
 
@@ -313,39 +434,6 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <figure class="tp"><div class="phone"><video class="av" src="assets/tpl_guiacampo_audio.mp4" poster="assets/tpl_guiacampo.jpg" muted loop playsinline preload="none" aria-label="Muestra de la plantilla Guía de Campo"></video></div><figcaption><h3>Guía de Campo</h3><p>Documental de naturaleza ilustrado, para anuncios sobre edición y creación de contenido.</p></figcaption></figure>
 </div>
 <p style="margin: 36px auto 0; max-width: 640px; text-align: center; font-size: 15px; color: #E8F4FF">Los textos son de ejemplo. Estas plantillas no incluyen la imagen ni la voz de ninguna persona real: <b>tu marca y tu voz las pones tú.</b></p>
-</div>
-</section>
-
-<!-- CÓMO FUNCIONA -->
-<section id="demo" style="padding: 90px 0; background: #070d1a">
-<div class="wrap">
-<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">CÓMO FUNCIONA</p>
-<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08; max-width: 760px">Tres pasos. Nada se renderiza sin tu «sí».</h2>
-<div style="margin: 36px 0 0; border-radius: 22px; overflow: hidden; border: 1px solid #1d2a44; box-shadow: 0 40px 90px rgba(0,0,0,0.5); background: #040810">
-<video src="assets/bienvenida.mp4" poster="assets/bienvenida.jpg" controls playsinline preload="metadata" aria-label="Video de un minuto: cómo se edita con Ananá Edit Studio" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #040810"></video>
-</div>
-<p style="margin: 12px 0 0; color: #6f84a6; font-size: 14px; text-align: center">En un minuto: del video en bruto al video publicado. Con sonido.</p>
-<div class="g3" style="margin-top: 36px">
-<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
-<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">1</div>
-<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Dejas tu video</h3>
-<p style="margin: 10px 0 0; color: #9fb6d6">Lo copias a la carpeta <b style="color: #E8F4FF">proyectos</b> y en tu interfaz eliges estilo, formato y las frases que no pueden faltar.</p>
-</div>
-<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
-<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">2</div>
-<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Apruebas el plan</h3>
-<p style="margin: 10px 0 0; color: #9fb6d6">Claude te muestra qué corta y por qué, y qué pasa en cada segundo. Apruebas o pides cambios.</p>
-</div>
-<div style="padding: 30px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44">
-<div style="width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #005BD9, #1D247C); display: flex; align-items: center; justify-content: center; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 22px">3</div>
-<h3 style="margin: 20px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 24px">Recibes tu MP4</h3>
-<p style="margin: 10px 0 0; color: #9fb6d6">En alta calidad y en versión liviana para redes, con su archivo de subtítulos. Listo para publicar.</p>
-</div>
-</div>
-<figure style="margin: 28px 0 0; padding: 22px; border-radius: 24px; background: #ffffff; border: 1px solid #1d2a44">
-<div class="scan"><img src="assets/corte.jpg" alt="Corte explicado: en rojo lo que Claude quita del video"><i class="scan-ph"></i></div>
-<figcaption style="margin-top: 12px; color: #3b4a63; font-size: 14px; font-weight: 600">El «corte explicado» real del demo: en rojo, las pausas y respiraciones que se van; en azul, lo que se queda. Lo ves antes de aprobar.</figcaption>
-</figure>
 </div>
 </section>
 
@@ -426,9 +514,9 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <div class="rv" style="padding: 34px; border-radius: 24px; background: #0B1324; border: 1px solid #1d2a44; display: grid; gap: 16px">
 <div style="display: flex; gap: 14px"><span style="color: #14c38e; font-weight: 900">✓</span><span><b>Corta pausas y tomas repetidas</b> <span style="color: #8aa0c2">— se queda con tu mejor toma.</span></span></div>
 <div style="display: flex; gap: 14px"><span style="color: #14c38e; font-weight: 900">✓</span><span><b>Vertical, horizontal o cuadrado</b> <span style="color: #8aa0c2">— para Reels, TikTok o YouTube.</span></span></div>
-<div style="display: flex; gap: 14px"><span style="color: #14c38e; font-weight: 900">✓</span><span><b>Dos calidades</b> <span style="color: #8aa0c2">— alta y versión liviana para redes, con SRT.</span></span></div>
-<div style="display: flex; gap: 14px"><span style="color: #F2C230; font-weight: 900">★</span><span><b>Clips de apoyo (B-roll)</b> <span style="color: #8aa0c2">— la voz manda y el apoyo ilustra.</span></span></div>
-<div style="display: flex; gap: 14px"><span style="color: #F2C230; font-weight: 900">★</span><span><b>XML para Premiere, DaVinci y Final Cut</b> <span style="color: #8aa0c2">— si quieres terminarlo tú.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="color: #14c38e; font-weight: 900">✓</span><span><b>Dos calidades</b> <span style="color: #8aa0c2">— alta y versión liviana para redes, con archivo de subtítulos.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="color: #F2C230; font-weight: 900">★</span><span><b>Tomas de apoyo</b> <span style="color: #8aa0c2">— la voz manda y el apoyo ilustra.</span></span></div>
+<div style="display: flex; gap: 14px"><span style="color: #F2C230; font-weight: 900">★</span><span><b>Sigue editando en Premiere, DaVinci o Final Cut</b> <span style="color: #8aa0c2">— si quieres terminarlo tú.</span></span></div>
 </div>
 </div>
 </div>
@@ -476,86 +564,6 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 </div>
 </section>
 
-<!-- COMPARATIVA -->
-<section id="planes" style="padding: 90px 0">
-<div class="wrap">
-<div style="text-align: center">
-<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">BÁSICO VS PRO</p>
-<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08">Elige cuánto quieres que haga</h2>
-</div>
-<div style="margin: 44px auto 0; max-width: 940px; border-radius: 24px; border: 1px solid #1d2a44; overflow: hidden">
-<div class="cmp" style="background: #0e1830; font-family: Montserrat, sans-serif; font-weight: 800"><div style="padding: 18px 22px">Función</div><div style="padding: 18px 22px; text-align: center">Básico</div><div style="padding: 18px 22px; text-align: center; color: #F2C230">Pro</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Corta pausas y tomas repetidas</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Plan con corte explicado antes de renderizar</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Estudio en vivo: editas sobre el video y tocas un texto para cambiarlo</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Chat con Claude que edita por ti, dos opciones de corte, borrar y deshacer</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Panel en línea para pedir y aprobar desde el celular</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Borrador en video y revisión antes de exportar</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Subtítulos con el color de tu marca, título gancho y barra de progreso</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Vertical, horizontal y cuadrado</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">MP4 alta + versión para redes + SRT</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Interfaz de edición local</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 700">✓</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Estilos de subtítulos animados</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">4</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">12</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Títulos, placas y rótulos</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">3 · 2 · 2</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">Catálogo completo</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Transiciones y looks de color</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">2 + 2</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">7 + 7</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Efectos de sonido</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">9</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">14</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Combinaciones tipográficas</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">3</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">11</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Paletas de color (o la tuya)</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">4 familias</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">12 familias · 48</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Biblioteca de +9.000 recursos</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Música con ducking</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Frases gigantes y escenas generadas (sin grabar)</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Animaciones estilo papel: mapas, chats, contadores</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Zoom a tu cara, texto detrás, cambio de fondo</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Clips de apoyo (B-roll) y estilo entrevista</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Efectos de cámara</div><div style="padding: 15px 22px; text-align: center; color: #E8F4FF; font-weight: 700">Viñeta</div><div style="padding: 15px 22px; text-align: center; color: #F2C230; font-weight: 800">5</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">Plantillas animadas Toc Toc, Neón Lab y Guía de Campo</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-<div class="cmp" style="border-top: 1px solid #142039"><div style="padding: 15px 22px">XML para Premiere, DaVinci y Final Cut</div><div style="padding: 15px 22px; text-align: center; color: #4b5d7d; font-weight: 700">—</div><div style="padding: 15px 22px; text-align: center; color: #14c38e; font-weight: 800">✓</div></div>
-
-</div>
-</div>
-</section>
-
-<!-- PRECIOS -->
-<section id="precios" style="padding: 90px 0; background: radial-gradient(800px 500px at 50% 0%, rgba(0,91,217,0.3), transparent 70%), #070d1a">
-<div class="wrap">
-<div style="text-align: center">
-<p style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; color: #00C8FF">PRECIOS</p>
-<h2 class="h2" style="margin: 14px 0 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.08">No pagues por cada herramienta.<br><span style="color: #00C8FF">Llévate el paquete completo.</span></h2>
-<p style="margin: 14px auto 0; max-width: 720px; color: #b9cbe4">Editar, subtitular, poner música y animar suele costar una suscripción por cada cosa. Aquí empiezas gratis con el Básico y, si quieres el estudio completo, pagas el Pro una sola vez.</p>
-</div>
-<div class="g2" style="margin: 44px auto 0; max-width: 1000px">
-<div style="position: relative; padding: 36px; border-radius: 28px; background: #0B1324; border: 1px solid #1d2a44; display: flex; flex-direction: column; gap: 18px">
-<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #1a2540; color: #9fb6d6; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.12em">BÁSICO</span>
-<p style="margin: 0; color: #b9cbe4">Tu estudio de edición con Claude: limpio, con subtítulos y listo para redes.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,90,90,0.06); border: 1px solid rgba(255,120,120,0.25)">
-<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #ff9d9d">POR SEPARADO PAGARÍAS CADA MES</div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Editor que corta pausas y tomas (tipo CapCut Pro)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$19,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Subtítulos animados automáticos (tipo Submagic)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$19/mes</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: 800"><span>Total</span><span style="color: #ff8a8a">$38,99 al mes</span></div>
-<div style="font-size: 13px; color: #8aa0c2; text-align: right">≈ $468 al año · o $20–$100 por reel a un editor freelance</div>
-</div>
-<div style="text-align: center"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #14c38e">CON ANANÁ EDIT STUDIO</div><div style="font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 1.1">GRATIS</div><div style="display: inline-block; margin-top: 6px; padding: 6px 16px; border-radius: 999px; background: rgba(20,195,142,0.15); color: #6ff0c4; font-weight: 900; font-size: 14px; letter-spacing: 0.08em">SÍGUENOS Y COMENTA ANANÁ</div></div>
-<div style="display: grid; gap: 9px; font-size: 15px"><span>✓ Corta pausas y tomas repetidas</span><span>✓ Estudio en vivo con chat, panel en el celular y dos opciones de corte</span><span>✓ Subtítulos en 4 estilos, 3 títulos, placas y rótulos</span><span>✓ Transiciones, looks de color y 9 efectos de sonido</span><span>✓ Vertical, horizontal o cuadrado · MP4 alta + redes + SRT</span></div>
-<a href="https://www.instagram.com/anana_producciones.ec/" target="_blank" rel="noopener" data-gratis style="margin-top: auto; text-align: center; padding: 16px; border-radius: 999px; border: 1.5px solid #2a3a60; color: #E8F4FF; font-weight: 900; text-decoration: none">Consigue el Básico gratis</a>
-</div>
-<div style="position: relative; padding: 36px; border-radius: 28px; background: linear-gradient(165deg, #13244a, #0B1324 60%); border: 2px solid #F2C230; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 90px -40px rgba(242,194,48,0.5)">
-<span style="position: absolute; top: -14px; right: 28px; padding: 7px 14px; border-radius: 999px; background: #F2C230; color: #1a1200; font-weight: 900; font-size: 12px; letter-spacing: 0.08em">LA MEJOR OFERTA</span>
-<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #F2C230; color: #1a1200; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 0.12em">PRO</span>
-<p style="margin: 0; color: #b9cbe4">El estudio completo: videos que se ven producidos.</p>
-<div style="padding: 18px 20px; border-radius: 18px; background: rgba(255,90,90,0.06); border: 1px solid rgba(255,120,120,0.25)">
-<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #ff9d9d">POR SEPARADO PAGARÍAS CADA MES</div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Todo lo del Básico</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$38,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Música libre de derechos (tipo Epidemic Sound)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$9,99/mes</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #22314f; font-size: 15px"><span style="color: #b9cbe4">Efectos, transiciones y overlays (tipo Envato Elements)</span><span style="color: #ff8a8a; font-weight: 700; white-space: nowrap; text-decoration: line-through">$39/mes</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: 800"><span>Total</span><span style="color: #ff8a8a">$87,98 al mes</span></div>
-<div style="font-size: 13px; color: #8aa0c2; text-align: right">≈ $1.056 al año</div>
-</div>
-<div style="text-align: center"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #14c38e">CON ANANÁ EDIT STUDIO</div><div style="font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 1.1">$49,99</div><div style="display: inline-block; margin-top: 6px; padding: 6px 16px; border-radius: 999px; background: rgba(20,195,142,0.15); color: #6ff0c4; font-weight: 900; font-size: 14px; letter-spacing: 0.08em">PAGO ÚNICO · ES TUYO PARA SIEMPRE</div></div>
-<div style="display: grid; gap: 9px; font-size: 15px"><span>✓ <b>Todo el Básico</b></span><span>★ Biblioteca de +9.000 recursos: música, SFX, transiciones</span><span>★ Galería Pro: 12 estilos de subtítulos, escenas generadas, 7 transiciones y 7 looks</span><span>★ Animaciones estilo papel: mapas, chats, contadores</span><span>★ Plantillas animadas: Toc Toc, Neón Lab y Guía de Campo</span><span>★ Zoom a tu cara, texto detrás de ti y cambio de fondo</span><span>★ Clips de apoyo (B-roll) y XML para Premiere/DaVinci</span></div>
-<a href="pago.html?plan=pro" style="margin-top: auto; text-align: center; padding: 16px; border-radius: 999px; background: #F2C230; color: #1a1200; font-weight: 900; text-decoration: none">Quiero el Pro · $49,99</a>
-</div>
-</div>
-<p style="margin: 22px auto 0; max-width: 1000px; text-align: center; color: #6f84a6; font-size: 13px">Precios de referencia de planes mensuales de esos servicios (noviembre de 2026); cada uno funciona distinto y Ananá Edit Studio no es un producto de esas marcas. El Básico es gratis y el Pro se paga una sola vez. Para usarlos necesitas tu propia cuenta de Claude de pago (Pro o superior), que se contrata aparte con Anthropic.</p>
-</div>
-</section>
-
 <!-- INSTALACIÓN -->
 <section id="instalar" style="padding: 90px 0">
 <div class="wrap hero" style="gap: 48px">
@@ -578,7 +586,7 @@ src="https://www.facebook.com/tr?id=2369533367133908&ev=PageView&noscript=1"/></
 <div style="margin-top: 36px; display: grid; gap: 12px">
 <details class="fq" open><summary>¿Qué necesito para usarlo?<span>+</span></summary><p>Una computadora Mac (chip Apple o Intel) o Windows (Intel o AMD) con 8 GB de RAM o más, la app de escritorio de Claude y un plan de pago de Claude (Pro, Max, Team o Enterprise). Para el Pro, además, Google Drive para escritorio (para la biblioteca).</p></details>
 <details class="fq"><summary>¿Es una suscripción?<span>+</span></summary><p>No. El Básico es gratis y el Pro es un pago único; los dos son tuyos para siempre. Lo único mensual es tu plan de Claude, que contratas aparte con Anthropic.</p></details>
-<details class="fq"><summary>¿Qué diferencia hay entre Básico y Pro?<span>+</span></summary><p>Los dos traen el Estudio en vivo, el chat que edita por ti y el panel en el celular. El Básico limpia el video y le pone subtítulos (4 estilos), títulos, transiciones y looks esenciales. El Pro suma la biblioteca de +9.000 recursos, música y efectos, la Galería Pro (12 estilos de subtítulos, escenas generadas, más transiciones y looks), animaciones, efectos con IA, clips de apoyo y XML para Premiere, DaVinci y Final Cut.</p></details>
+<details class="fq"><summary>¿Qué diferencia hay entre Básico y Pro?<span>+</span></summary><p>Los dos traen el Estudio en vivo, el chat que edita por ti y el panel en el celular. El Básico limpia el video y le pone subtítulos (4 estilos), títulos, transiciones y looks esenciales. El Pro suma la biblioteca de +9.000 recursos, música y efectos, la Galería Pro (12 estilos de subtítulos, escenas generadas, más transiciones y looks), animaciones, efectos con IA, tomas de apoyo y la opción de seguir editando en Premiere, DaVinci o Final Cut.</p></details>
 <details class="fq"><summary>¿Puedo hacer videos sin grabarme?<span>+</span></summary><p>Sí, en el Pro. En el Estudio en vivo eliges escenas generadas (fondos animados, tipografía en movimiento, partículas, pizarra, papel recortado) y Claude arma el video con tus textos, subtítulos animados, transiciones y efectos de sonido. También puedes mezclarlas con tus tomas.</p></details>
 <details class="fq"><summary>¿Cómo consigo el Básico gratis?<span>+</span></summary><p>Síguenos en Instagram y comenta ANANÁ en cualquiera de nuestras publicaciones o reels. Te llega el enlace de descarga por mensaje directo. Para usarlo necesitas un plan de pago de Claude.</p></details>
 <details class="fq"><summary>¿Cómo recibo el Pro?<span>+</span></summary><p>Pagas con PayPal o Payphone y, en cuanto se confirma el pago, ves tu enlace de descarga en pantalla. Además te llega a tu correo de Google el acceso al kit, con la guía y el video tutorial.</p></details>
