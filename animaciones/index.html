@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tu regalo: elige una animación · Ananá</title>
+<meta property="og:title" content="Elige tu animación de regalo">
+<meta property="og:description" content="6 animaciones para contar tu historia. Una es tuya, gratis.">
+<meta property="og:image" content="https://ananapro.com/animaciones/portada.jpg">
+<meta property="og:url" content="https://ananapro.com/animaciones/">
+<meta name="theme-color" content="#040810">
+<link rel="icon" href="../editstudio/assets/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="../vitrina/vitrina.css">
+<!-- Meta Pixel (el mismo de Edit Studio) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2369533367133908');
+fbq('track', 'PageView');
+</script>
+</head>
+<body>
+
+<section class="escena vitrina" id="regalo">
+  <header class="barra">
+    <a class="marca" href="https://ananapro.com/"><img src="../editstudio/assets/logo.png" alt="Ananá Producciones"><span>Ananá</span></a>
+    <nav class="pildoras" aria-label="Secciones"><a class="on" href="#regalo">Mi regalo</a><a href="#mas">Ananá Edit</a></nav>
+    <span class="cuenta" aria-live="polite"></span>
+  </header>
+  <div class="cabeza"><span class="chip">Tu regalo de Navidad · elige 1 de 6</span><h1 class="titulo"></h1></div>
+  <div class="pieza">
+    <div class="fantasma" aria-hidden="true"></div>
+    <div class="inclina"><div class="sombra"></div><div class="flota"><img alt="" draggable="false"></div></div>
+    
+    <button class="flecha ant" type="button" aria-label="Anterior">‹</button>
+    <button class="flecha sig" type="button" aria-label="Siguiente">›</button>
+  </div>
+  <div class="cuerpo"><p class="desc"></p><div class="mas"><button type="button" id="verprompt">Qué foto usar y qué escribir</button></div><button class="boton" type="button" id="elegir">Elegir esta</button></div>
+  <button class="siguiente" type="button"><img alt=""><span>Siguiente</span></button>
+  <div class="tira"></div>
+</section>
+
+<section class="escena estudio" id="mas">
+  <span class="chip">Ananá Edit Studio</span>
+  <h2 class="titulo">¿Quieres uno más?</h2>
+  <p><b>Las 6 animaciones vienen en el Kit Pro</b>, junto con Toc Toc, Neón Lab y Guía de Campo. Y además Claude edita tus videos: tú grabas y apruebas.</p>
+  <div class="marco">
+    <img class="amigo a" data-src="../vitrina/pj/trazo.webp" alt="">
+    <video src="../editstudio/assets/bienvenida.mp4" poster="../editstudio/assets/bienvenida.jpg" controls playsinline preload="none" aria-label="Video de un minuto sobre Ananá Edit Studio"></video>
+    <img class="amigo b" data-src="../vitrina/pj/celebra.webp" alt="">
+  </div>
+  <a class="boton" id="quiero" href="../editstudio/?desde=animaciones">Quiero más</a>
+  <p class="letra">Hay un Kit Básico gratis y un Kit Pro de pago. Los dos necesitan una computadora Mac o Windows y un <b>plan de pago de Claude</b>. Tu animación de regalo funciona con el plan gratis de Claude.</p>
+</section>
+
+<footer>
+  <img src="../editstudio/assets/logo.png" alt="Ananá Producciones">
+  <small>Las muestras salen de las mismas descargas, con un personaje ilustrado en lugar de tu foto. Tu resultado depende de tu foto. Claude es un producto de Anthropic; este regalo es independiente.</small>
+  <small><a href="https://wa.me/593987237025">¿Dudas? Escríbenos por WhatsApp</a></small>
+</footer>
+<script src="../vitrina/vitrina.js"></script>
+
+<div class="velo" id="velo" hidden><div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hnombre">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <span class="chip" id="hchip">Tu elección</span>
+  <h2 id="hnombre"></h2>
+  <div id="ver"><p id="hfoto"></p><div class="prompt" id="hprompt"></div><button class="copiar" type="button">Copiar mensaje</button></div>
+  <div id="antes"><p>Es una por persona. ¿Te quedas con esta?</p><a class="boton" id="bajar" download>⬇ Sí, descargar mi regalo</a><p class="nota">¿No baja desde Instagram o TikTok? Toca ⋯ y elige «Abrir en el navegador».</p></div>
+  <div id="despues">
+    <ol>
+      <li><b>No descomprimas el ZIP.</b> Déjalo tal como se descargó.</li>
+      <li>En <b>claude.ai</b> activa la ejecución de código: Ajustes → Capacidades.</li>
+      <li>Sube el ZIP como skill: <b>Customize → Skills → +</b> (o <b>Plugins → Add → Upload plugin</b>).</li>
+      <li>En un chat nuevo, <b>adjunta tu foto</b> y pega este mensaje:</li>
+    </ol>
+    <div class="prompt" id="mio"></div><button class="copiar" type="button">Copiar mensaje</button>
+    <a class="boton" id="otravez" download>⬇ Descargar otra vez</a>
+    <a class="boton hueco" href="#mas" id="irmas">¿Quieres uno más?</a>
+    <p class="nota">Se instala más fácil desde una computadora. Mejor resultado con un PNG sin fondo.</p>
+  </div>
+</div></div>
+<script>
+var A=[
+ ['pantalla','#0a4fc0','Sal de la pantalla','Sal de<br>la pantalla','Golpea el vidrio del celular y se sale del marco.','De medio cuerpo o entero, de frente.','MI MARCA','Toca para conocernos'],
+ ['boceto','#1c5a86','Del boceto a la vida','Del boceto<br>a la vida','Se dibuja solo, toma color y empieza a moverse.','Con buena luz y el rostro claro.','ASÍ NACE MI IDEA','Del papel a la realidad'],
+ ['marioneta','#3a1f7a','Muévelo como marioneta','Muévelo como<br>marioneta','Hilos, telón y foco: sale a bailar.','Cuerpo entero, brazos un poco separados.','QUE EMPIECE EL SHOW','Hoy me toca a mí'],
+ ['ciudad','#0a1636','Tú quieto, la ciudad no','Tú quieto,<br>la ciudad no','Luces, autos y neón a toda velocidad.','De medio cuerpo o entero.','NADA ME DETIENE','La ciudad corre, yo sigo'],
+ ['libro','#0b6f8f','Una historia que se abre','Una historia<br>que se abre','Un libro pop-up: la escena se levanta de la página.','Cuerpo entero o tu producto completo.','MI HISTORIA','Pasa la página conmigo'],
+ ['mundos','#23307f','Mismo tú, otro mundo','Mismo tú,<br>otro mundo','Tu foto cambia de estilo al ritmo: cómic, boceto, neón, pop art y más.','Retrato o medio cuerpo, fondo sencillo.','MISMO YO','Otro mundo cada golpe']
+].map(function(a){return {k:a[0],color:a[1],nombre:a[2],titulo:a[3],desc:a[4],foto:a[5],
+  prompt:'Haz mi video «'+a[2]+'» con la foto que adjunto. Título: '+a[6]+'. Frase: '+a[7]+'. Color: #F2C230.',
+  media:'../vitrina/anim/'+a[0]+'.webp',quieta:'../vitrina/anim/'+a[0]+'.png',mini:'../vitrina/anim/'+a[0]+'_m.webp',alt:'Muestra de la animación '+a[2]}});
+var $=function(s){return document.querySelector(s)},CLAVE='anana_anima';
+function leer(){try{return localStorage.getItem(CLAVE)}catch(e){return null}}
+function guardar(k){try{localStorage.setItem(CLAVE,k)}catch(e){}}
+function dato(k){return A.filter(function(a){return a.k===k})[0]}
+var elegido=leer();if(elegido&&!dato(elegido))elegido=null;
+function zip(k){return 'descargas/anana-anima-'+k+'.zip'}
+function copiar(t,b){var fin=function(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar mensaje'},1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(fin,function(){})}
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=$('#elegir'),velo=$('#velo'),actual=null,origen=null;
+  var V=Vitrina({items:A,inicio:elegido?A.indexOf(dato(elegido)):0,auto:!elegido,alCambiar:function(x){
+    btn.textContent=!elegido?'Elegir esta':x.k===elegido?'✓ Tu regalo: ver pasos':'Quiero esta también';
+    btn.classList.toggle('hueco',!!elegido&&x.k!==elegido)}});
+  function hoja(x,modo){actual=x;origen=document.activeElement;V.parar();
+    $('#hnombre').textContent=x.nombre;$('#hchip').textContent=modo==='ver'?'Antes de elegir':modo==='antes'?'Tu elección':'Tu regalo';
+    $('#ver').hidden=modo!=='ver';$('#antes').hidden=modo!=='antes';$('#despues').hidden=modo!=='despues';
+    $('#hfoto').textContent='Tu foto: '+x.foto;$('#hprompt').textContent=x.prompt;$('#mio').textContent=x.prompt;
+    $('#bajar').href=zip(x.k);$('#otravez').href=zip(x.k);velo.hidden=false;document.body.style.overflow='hidden';$('.cerrar').focus()}
+  function cerrar(){velo.hidden=true;document.body.style.overflow='';if(origen)origen.focus({preventScroll:true})}
+  btn.onclick=function(){var x=V.actual();
+    if(elegido&&x.k!==elegido){$('#mas').scrollIntoView({behavior:'smooth'});return}
+    hoja(x,elegido?'despues':'antes');if(!elegido&&window.fbq)fbq('trackCustom','ElijeAnimacion',{animacion:x.k})};
+  $('#verprompt').onclick=function(){hoja(V.actual(),'ver')};
+  $('.cerrar').onclick=cerrar;velo.onclick=function(e){if(e.target===velo)cerrar()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!velo.hidden)cerrar()});
+  [].forEach.call(document.querySelectorAll('.copiar'),function(b){b.onclick=function(){copiar(actual.prompt,b)}});
+  $('#bajar').onclick=function(){elegido=actual.k;guardar(elegido);
+    if(window.fbq)fbq('track','Lead',{content_name:'Regalo animación '+elegido});
+    setTimeout(function(){V.pintar();hoja(actual,'despues')},600)};
+  $('#irmas').onclick=cerrar;
+  $('#quiero').onclick=function(){if(window.fbq)fbq('trackCustom','QuieroMas',{desde:'animaciones'})};
+});
+</script>
+</body>
+</html>
